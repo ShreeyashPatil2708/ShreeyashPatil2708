@@ -50,7 +50,7 @@ query($login: String!) {
     contributionsCollection {
       contributionCalendar {
         totalContributions
-        weeks { contributionDays { date contributionCount } }
+        weeks { contributionDays { date contributionCount contributionLevel } }
       }
     }
   }
@@ -62,6 +62,7 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
     contributionsCollection(from: $from, to: $to) {
       totalCommitContributions
       totalPullRequestContributions
+      restrictedContributionsCount
     }
   }
 }`;
@@ -140,12 +141,16 @@ async function lifetimeTotals(token) {
 
   let commitCount = 0;
   let pullRequestCount = 0;
+  let privateCount = 0;
   for (const r of results) {
     const c = r.user.contributionsCollection;
     commitCount += c.totalCommitContributions;
     pullRequestCount += c.totalPullRequestContributions;
+    // Work in private repos, counted but never named. This stays zero unless
+    // "Include private contributions on my profile" is turned on in GitHub settings.
+    privateCount += c.restrictedContributionsCount;
   }
-  return { commitCount, pullRequestCount };
+  return { commitCount: commitCount + privateCount, pullRequestCount, privateCount };
 }
 
 function countStreaks(days) {

@@ -8,7 +8,19 @@ const W = 1000;
 const H = 736;
 const PAD = 24;
 
+// GitHub's dark-theme contribution colours. The empty one is lifted slightly from
+// GitHub's #161b22 so the grid is still visible against the panel behind it.
 const HEAT = ['#21262d', '#0e4429', '#006d32', '#26a641', '#39d353'];
+
+// GitHub works out the quartiles itself, so the squares bucket exactly like the
+// contribution graph on the profile page rather than by some threshold of our own.
+const LEVELS = {
+  NONE: 0,
+  FIRST_QUARTILE: 1,
+  SECOND_QUARTILE: 2,
+  THIRD_QUARTILE: 3,
+  FOURTH_QUARTILE: 4,
+};
 
 export function renderStats(data) {
   const body = [
@@ -171,7 +183,6 @@ function activity(data, x, y) {
   const gx = x + 20;
   const gy = y + 52;
 
-  const max = Math.max(1, ...data.days.map((d) => d.contributionCount));
   const first = new Date(data.days[0].date + 'T00:00:00Z');
   // Align to the Sunday on or before the first day, so rows line up with weekdays.
   const origin = new Date(first);
@@ -183,7 +194,7 @@ function activity(data, x, y) {
     const col = Math.floor(offset / 7);
     const row = offset % 7;
     parts.push(rect(gx + col * (cell + gap), gy + row * (cell + gap), cell, cell, {
-      fill: HEAT[level(day.contributionCount, max)],
+      fill: HEAT[LEVELS[day.contributionLevel] ?? 0],
       rx: 2,
     }));
   }
@@ -208,13 +219,4 @@ function activity(data, x, y) {
   parts.push(text('more', gx + 34 + HEAT.length * (cell + gap) + 4, gy + 7 * (cell + gap) + 10, { scale: 1.2, fill: COLORS.dim }));
 
   return group({}, parts);
-}
-
-function level(count, max) {
-  if (count === 0) return 0;
-  const ratio = count / max;
-  if (ratio > 0.6) return 4;
-  if (ratio > 0.3) return 3;
-  if (ratio > 0.1) return 2;
-  return 1;
 }

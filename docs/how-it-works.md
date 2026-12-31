@@ -27,13 +27,8 @@ Nearly everything is in `scripts/config.mjs`:
 | The four project cards | `PINNED_PROJECTS` |
 | Name, tagline, website | `PROFILE` |
 | City for the window and clock | `CITY` |
-| The cat's name | `CAT_NAME` |
 | How many commits scroll past | `COMMIT_COUNT` |
 | Colours | `COLORS` |
-
-The cat's poses are pixel grids at the top of `scripts/lib/cat.mjs` — edit the rows to
-redraw her. `buildRoutine` at the bottom of that file decides what she does and in what
-order.
 
 ## The parts
 
@@ -46,7 +41,6 @@ order.
 | `scripts/render/stats.mjs` | The stats card |
 | `scripts/lib/font.mjs` | The 5x7 pixel font |
 | `scripts/lib/weatherScene.mjs` | What is happening outside the window |
-| `scripts/lib/cat.mjs` | The cat |
 
 ## Two things worth knowing
 

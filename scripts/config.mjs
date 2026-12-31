@@ -20,8 +20,6 @@ export const CITY = {
   timezone: 'Asia/Kolkata',
 };
 
-export const CAT_NAME = 'Oreo';
-
 // How many commits scroll past on the monitor.
 export const COMMIT_COUNT = 12;
 

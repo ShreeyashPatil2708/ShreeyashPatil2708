@@ -20,7 +20,7 @@ async function main() {
 
   const [weather, data] = await Promise.all([fetchWeather(), fetchGithub(token)]);
 
-  // Seeding from the clock gives the cat a different routine on every run.
+  // Seeding from the clock varies the stars and clouds a little on each run.
   const seed = Math.floor(Date.now() / 1000);
 
   const roomChanged = await writeIfChanged('assets/room.svg', renderRoom(data, weather, seed));

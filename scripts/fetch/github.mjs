@@ -49,8 +49,7 @@ query($login: String!) {
     }
     contributionsCollection {
       contributionCalendar {
-        totalContributions
-        weeks { contributionDays { date contributionCount contributionLevel } }
+        weeks { contributionDays { date contributionCount } }
       }
     }
   }
@@ -90,8 +89,6 @@ export async function fetchGithub(token) {
     followers: user.followers.totalCount,
     repoCount: user.repositories.totalCount,
     commits,
-    days,
-    thisYear: user.contributionsCollection.contributionCalendar.totalContributions,
     ...totals,
     ...streaks,
     languages: countLanguages(repos),

@@ -1,8 +1,8 @@
 // A tiny seeded random number generator (mulberry32).
 //
-// The cat's routine is picked randomly, but a single SVG has to be self-contained and
-// fixed once written. Seeding from the build time means each hourly render gives her a
-// different routine, while any one render stays stable.
+// The sky is scattered randomly, but a single SVG has to be self-contained and fixed
+// once written. Seeding from the build time means each hourly render places the stars
+// and clouds differently, while any one render stays stable.
 
 export function makeRng(seed) {
   let a = seed >>> 0;

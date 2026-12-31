@@ -1,10 +1,9 @@
-// The room: window, nameplate, clock, shelf, desk, monitor, plant, and the cat.
+// The room: window, nameplate, clock, shelf, desk, monitor, lamp and plant.
 
-import { PROFILE, CITY, COLORS, CAT_NAME, languageColor } from '../config.mjs';
+import { PROFILE, CITY, COLORS, languageColor } from '../config.mjs';
 import { svg, rect, group, tag, animateTransform, round } from '../lib/svg.mjs';
 import { glyphDefs, text, textWidth } from '../lib/font.mjs';
 import { windowScene } from '../lib/weatherScene.mjs';
-import { cat } from '../lib/cat.mjs';
 import { makeRng } from '../lib/rng.mjs';
 
 const W = 1000;
@@ -28,7 +27,6 @@ export function renderRoom(data, weather, seed) {
     monitor(data.commits),
     lamp(),
     plant(),
-    cat({ y: FLOOR_Y + 8, floorFrom: 150, floorTo: 780, rng }),
     footer(weather),
   ].join('');
 
@@ -253,7 +251,7 @@ function plant() {
 
 function footer(weather) {
   const left = `${CITY.name.toUpperCase()}, INDIA  ${weather.localTime.slice(11, 16)}`;
-  const right = `${CAT_NAME.toUpperCase()} LIVES HERE`;
+  const right = weather.label.toUpperCase();
   return group({}, [
     text(left, 16, H - 16, { scale: 1.3, fill: '#6b5a44' }),
     text(right, W - textWidth(right, 1.3) - 16, H - 16, { scale: 1.3, fill: '#6b5a44' }),

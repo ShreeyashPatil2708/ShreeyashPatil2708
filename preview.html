@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Profile preview</title>
+<!--
+  Loads both images with <img>, which is how GitHub shows them. That matters: an SVG
+  inside an <img> cannot run scripts or load external fonts and images, so anything
+  that would silently fail on GitHub fails here too. Opening the .svg files directly
+  would not catch those.
+
+  Run: node scripts/build.mjs, then open this file.
+-->
+<style>
+  body { margin: 0; background: #0d1117; color: #8b949e;
+         font: 13px ui-monospace, Menlo, monospace; padding: 24px; }
+  img { display: block; width: 100%; max-width: 1000px; margin-bottom: 14px; }
+  p { max-width: 1000px; margin: 0 0 22px; }
+</style>
+<img src="assets/room.svg" alt="room">
+<p>The window shows the weather in Pune right now. The monitor scrolls my latest commits.
+   The shelf holds a book for each language I write. Oreo lives here.</p>
+<img src="assets/stats.svg" alt="stats">

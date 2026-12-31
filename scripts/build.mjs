@@ -16,6 +16,8 @@ async function main() {
   const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
   if (!token) throw new Error('Set GH_TOKEN (try: export GH_TOKEN=$(gh auth token))');
 
+  await refuseConflictMarkers();
+
   const [weather, data] = await Promise.all([fetchWeather(), fetchGithub(token)]);
 
   // Seeding from the clock gives the cat a different routine on every run.
@@ -30,6 +32,16 @@ async function main() {
 
   console.log(`${weather.tempC}C ${weather.label} in ${weather.localTime.slice(11, 16)}, ` +
     `${data.commits.length} commits on screen, ${data.languages.length} books on the shelf`);
+}
+
+// A half-finished merge leaves <<<<<<< markers in the README. Bumping the version
+// inside one would quietly publish the conflict, so stop instead.
+async function refuseConflictMarkers() {
+  const path = join(root, 'README.md');
+  const readme = await readFile(path, 'utf8');
+  if (/^<{7} |^={7}$|^>{7} /m.test(readme)) {
+    throw new Error('README.md still has merge conflict markers in it. Fix those first.');
+  }
 }
 
 async function writeIfChanged(relativePath, contents) {

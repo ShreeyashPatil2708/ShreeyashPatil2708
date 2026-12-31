@@ -28,7 +28,7 @@ export function renderRoom(data, weather, seed) {
     monitor(data.commits),
     lamp(),
     plant(),
-    cat({ y: FLOOR_Y + 12, floorFrom: 150, floorTo: 800, rng }),
+    cat({ y: FLOOR_Y + 8, floorFrom: 150, floorTo: 780, rng }),
     footer(weather),
   ].join('');
 
